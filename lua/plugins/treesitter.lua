@@ -1,12 +1,30 @@
 return {
     "nvim-treesitter/nvim-treesitter",
-    build = ":TSUpdate", -- use the command
+    branch = "main",
+    lazy = false,
+    build = ":TSUpdate",
+
     config = function()
-        local config = require("nvim-treesitter.configs")
-        config.setup({
-            ensure_installed = { "lua", "cpp", "python", "verilog", "typst" },
-            highlight = { enable = true },
-            indent = { enable = true }, -- auto indent after brackets
+        require("nvim-treesitter").install({
+            "lua",
+            "cpp",
+            "python",
+            "typst",
+            "markdown",
+            "markdown_inline",
+        })
+
+        vim.api.nvim_create_autocmd("FileType", {
+            pattern = {
+                "lua",
+                "cpp",
+                "python",
+                "typst",
+                "markdown",
+            },
+            callback = function()
+                vim.treesitter.start()
+            end,
         })
     end,
 }
