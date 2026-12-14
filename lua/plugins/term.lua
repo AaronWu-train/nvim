@@ -3,6 +3,7 @@ return {
     version = "*",
     config = function()
         require("toggleterm").setup({
+            open_mapping = [[<C-/>]],
             size = 20, 
             hide_numbers = true,
             shade_filetypes = {},

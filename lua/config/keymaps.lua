@@ -13,10 +13,8 @@ vim.keymap.set("n", "<F12>", ":r ~/codes/main.cpp<CR> ggdd19j")
 vim.keymap.set("n", "<C-a>", "ggVG")
 vim.keymap.set("v", "<C-c>", '"+y')
 
-for _, key in ipairs({ "<C-/>", "<C-_>" }) do
-    vim.keymap.set("n", key, "gcc", { remap = true, desc = "Toggle line comment" })
-    vim.keymap.set("x", key, "gc", { remap = true, desc = "Toggle selection comment" })
-end
+vim.keymap.set("n", "<C-_>", "gcc", { remap = true, desc = "Toggle line comment" })
+vim.keymap.set("x", "<C-_>", "gc", { remap = true, desc = "Toggle selection comment" })
 
 vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file tree" })
 vim.keymap.set("n", "<leader>p", function()
