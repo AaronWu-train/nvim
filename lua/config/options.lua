@@ -23,6 +23,7 @@ vim.opt.expandtab = true
 vim.opt.backspace = { "indent", "eol", "start" }
 vim.opt.mouse = "a"
 vim.opt.encoding = "utf-8"
+vim.opt.termguicolors = true
 vim.opt.updatetime = 500    -- Faster completion
 
 vim.opt.splitbelow = true   -- Set the split window to be below the current w
