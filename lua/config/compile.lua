@@ -18,7 +18,7 @@ vim.api.nvim_create_autocmd("FileType", {
                 "term g++ % -o %:r.out -DDEBUG -DAaW -I/usr/local/include -std=c++17 -Wall && echo -----compiled----- && ./%:r.out"
             )
             vim.cmd("startinsert") -- 進入插入模式
-        end)
+        end, { buffer = true })
     end,
 })
 
@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd("FileType", {
                 "term gcc % -o %:r.out -DDEBUG -DAaW -I/usr/local/include -Wall && echo -----compiled----- && ./%:r.out"
             )
             vim.cmd("startinsert") -- 進入插入模式
-        end)
+        end, { buffer = true })
     end,
 })
 
@@ -42,7 +42,7 @@ vim.api.nvim_create_autocmd("FileType", {
             vim.cmd(":w") -- 儲存檔案
             vim.cmd("term python %")
             vim.cmd("startinsert") -- 進入插入模式
-        end)
+        end, { buffer = true })
     end,
 })
 
@@ -53,6 +53,6 @@ vim.api.nvim_create_autocmd("FileType", {
             vim.cmd(":w")
             vim.cmd("term typst compile %")
             vim.cmd("startinsert")
-        end)
+        end, { buffer = true })
     end,
 })

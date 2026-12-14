@@ -5,6 +5,12 @@ return {
             local conform = require("conform")
 
             conform.setup({
+                formatters = {
+                    black = {
+                        command = "uvx",
+                        prepend_args = { "black" },
+                    },
+                },
                 formatters_by_ft = {
                     c = { "clang-format" },
                     cpp = { "clang-format" },
@@ -20,7 +26,7 @@ return {
                     async = true,
                     timeout = 500,
                 })
-            end)
+            end, { desc = "Format file or selection" })
         end,
     },
 }
